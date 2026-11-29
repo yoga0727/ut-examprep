@@ -112,7 +112,7 @@
         .login-gate {
             position: fixed;
             inset: 0;
-            z-index: 200;
+            z-index: 9999;
             display: none;
             align-items: center;
             justify-content: center;
@@ -136,6 +136,15 @@
             border-radius: 24px;
             padding: 28px 24px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+        }
+
+        /* Always keep popups above bottom quiz nav bar */
+        .app-modal-backdrop {
+            z-index: 9500 !important;
+        }
+
+        #toast-container {
+            z-index: 9600 !important;
         }
 
         /* Smooth Question Card Transition */
@@ -170,7 +179,7 @@
             transform: rotateY(180deg);
         }
 
-        /* Symmetrical Bottom Navigation Bar */
+        /* Symmetrical Bottom Navigation Bar (Strictly below modals) */
         #quiz-nav-bar {
             display: none;
         }
@@ -182,7 +191,7 @@
             left: 0 !important;
             right: 0 !important;
             width: 100% !important;
-            z-index: 90 !important;
+            z-index: 40 !important;
             margin: 0 !important;
             padding: 12px 16px calc(12px + env(safe-area-inset-bottom)) !important;
             border-top: 1px solid var(--border-color);
@@ -287,7 +296,7 @@
 <body class="antialiased quiz-active">
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toast-container" class="fixed bottom-4 right-4 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ===================================================================== -->
     <!-- HALAMAN LOGIN PROFESIONAL & AUTO-LOGIN GATE                           -->
@@ -1098,8 +1107,8 @@
     <!-- ===================================================================== -->
     <!-- MODAL TEMA & LAB RGB (PERSIS GYM TRACKER PRO)                         -->
     <!-- ===================================================================== -->
-    <div id="themeModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="theme-surface rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border space-y-3">
+    <div id="themeModal" class="app-modal-backdrop hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 pb-8">
+        <div class="theme-surface rounded-2xl max-w-md w-full max-h-[86vh] overflow-y-auto p-5 sm:p-6 pb-8 shadow-2xl border space-y-3">
             <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
                 <h3 class="font-heading font-extrabold text-base sm:text-lg flex items-center gap-2">
                     <i class="fas fa-palette theme-accent-text"></i> Tema &amp; Lab RGB
@@ -1167,8 +1176,8 @@
     <!-- ===================================================================== -->
     <!-- MODAL AKUN, RIWAYAT TERAKHIR BACA & SINKRONISASI CLOUD                -->
     <!-- ===================================================================== -->
-    <div id="accountModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="theme-surface rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border space-y-4">
+    <div id="accountModal" class="app-modal-backdrop hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 pb-8">
+        <div class="theme-surface rounded-2xl max-w-md w-full max-h-[86vh] overflow-y-auto p-5 sm:p-6 pb-8 shadow-2xl border space-y-4">
             <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
                 <h3 class="font-heading font-extrabold text-base sm:text-lg flex items-center gap-2">
                     <i class="fas fa-user-shield theme-accent-text"></i> Akun &amp; Riwayat Baca
@@ -1205,7 +1214,7 @@
     </div>
 
     <!-- Modal Konfirmasi Reset -->
-    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="reset-modal" class="app-modal-backdrop hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 pb-8">
         <div class="theme-surface rounded-2xl max-w-md w-full p-6 shadow-2xl border space-y-4">
             <div class="flex items-center gap-3 text-rose-600">
                 <div class="w-10 h-10 rounded-full bg-rose-500/15 flex items-center justify-center text-lg">
